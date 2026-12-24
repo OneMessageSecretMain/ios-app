@@ -1,0 +1,64 @@
+name: iPhone-App bauen
+# Baut die App und testet sie im simulierten iPhone. Braucht kein Apple-Konto und keine Geheimnisse.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bauen:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Dateien einsortieren
+        run: |
+          set -euo pipefail
+          mkdir -p OneMessageSecret.xcodeproj/xcshareddata/xcschemes Assets.xcassets/AppIcon.appiconset Assets.xcassets/Schwarz.colorset
+          cp projekt.pbxproj OneMessageSecret.xcodeproj/project.pbxproj
+          cp projekt.xcscheme OneMessageSecret.xcodeproj/xcshareddata/xcschemes/OneMessageSecret.xcscheme
+          cp symbol.png Assets.xcassets/AppIcon.appiconset/symbol.png
+          echo '{"info":{"author":"xcode","version":1}}' > Assets.xcassets/Contents.json
+          echo '{"images":[{"filename":"symbol.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > Assets.xcassets/AppIcon.appiconset/Contents.json
+          echo '{"colors":[{"idiom":"universal","color":{"color-space":"srgb","components":{"red":"0.000","green":"0.000","blue":"0.000","alpha":"1.000"}}}],"info":{"author":"xcode","version":1}}' > Assets.xcassets/Schwarz.colorset/Contents.json
+          plutil -lint OneMessageSecret.xcodeproj/project.pbxproj Info.plist PrivacyInfo.xcprivacy
+          shasum -a 256 index-ios.html
+      - name: Simuliertes iPhone starten
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; r=sorted(((tuple(int(x) for x in k.split('iOS-')[1].split('-')),g['name'],g['udid']) for k,v in d.items() if 'iOS-' in k for g in v if g['name'].startswith('iPhone')),reverse=True); print(r[0][2])")
+          echo "SIM=$ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$ID"
+          xcrun simctl bootstatus "$ID" -b
+      - name: Bauen und testen
+        run: |
+          set -o pipefail
+          xcodebuild test -project OneMessageSecret.xcodeproj -scheme OneMessageSecret -destination "id=$SIM" -derivedDataPath bau -parallel-testing-enabled NO 2>&1 | tee bau.log | grep -E "error:|warning: |Test Case|TEST |BUILD " || true
+          grep -q "TEST SUCCEEDED" bau.log
+      - name: Bildschirmfoto
+        if: always()
+        run: |
+          xcrun simctl launch "$SIM" com.onemessagesecret.app || true
+          sleep 12
+          xcrun simctl io "$SIM" screenshot startbild.png || true
+      - name: Ergebnis kurz zusammenfassen
+        if: always()
+        run: |
+          {
+            echo "### Ergebnis (diesen Text an Claude schicken)"
+            echo '```'
+            xcodebuild -version | tr '\n' ' '; echo
+            shasum -a 256 index-ios.html
+            grep -E "error:|Test Case .*(passed|failed)|TEST (SUCCEEDED|FAILED)|BUILD FAILED" bau.log | sed "s#$GITHUB_WORKSPACE/##g" | sort -u | head -60 || echo "Es gibt kein Bau-Protokoll."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ergebnis
+          retention-days: 7
+          path: |
+            startbild.png
+            bau.log
