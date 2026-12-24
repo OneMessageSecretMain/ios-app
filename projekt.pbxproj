@@ -1,0 +1,54 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		21CBCD0B9245C1700B5BB40D = {isa = PBXBuildFile; fileRef = 01D85039748648D7E8EB15AE; };
+		B551F1697BDC7A60B89073FE = {isa = PBXBuildFile; fileRef = DDE58E002F1B6FF090D8919C; };
+		D0C9612121E2D376BA64FCDE = {isa = PBXBuildFile; fileRef = 6861237F7B5035E367E5CA5A; };
+		C938B6BEE43551AADE541417 = {isa = PBXBuildFile; fileRef = 27108AD7F57805B23F8D2980; };
+		B8E05E424986F33B08A58653 = {isa = PBXBuildFile; fileRef = 827E3A6EDBAB35CFFB4D8C44; };
+		A208FC0524BCC23C0F97F018 = {isa = PBXBuildFile; fileRef = F00E72C80A8671BED5F22D54; };
+		B486D937677A47E88A0B3DEC = {isa = PBXBuildFile; fileRef = AEC9AD9FD85262DA9D7E3C86; };
+		16B7AFBC84C3E07EB541EBCC = {isa = PBXBuildFile; fileRef = A3D75D7C0F058F0A2861C3D8; };
+		13BD9BFA1AF7C614D076FF77 = {isa = PBXBuildFile; fileRef = 2E9AAA1444DD1EEF90877910; };
+		624E2F743064B833967790F8 = {isa = PBXBuildFile; fileRef = 71372BB961D5BDA5ED208DA6; };
+		01D85039748648D7E8EB15AE = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStart.swift"; sourceTree = "<group>"; };
+		DDE58E002F1B6FF090D8919C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Haupt.swift"; sourceTree = "<group>"; };
+		6861237F7B5035E367E5CA5A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tresor.swift"; sourceTree = "<group>"; };
+		27108AD7F57805B23F8D2980 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Dateien.swift"; sourceTree = "<group>"; };
+		827E3A6EDBAB35CFFB4D8C44 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppTest.swift"; sourceTree = "<group>"; };
+		F00E72C80A8671BED5F22D54 = {isa = PBXFileReference; lastKnownFileType = text.html; path = "index-ios.html"; sourceTree = "<group>"; };
+		AEC9AD9FD85262DA9D7E3C86 = {isa = PBXFileReference; lastKnownFileType = text.html; path = "datenschutz.html"; sourceTree = "<group>"; };
+		A3D75D7C0F058F0A2861C3D8 = {isa = PBXFileReference; lastKnownFileType = text.html; path = "konto-loeschen.html"; sourceTree = "<group>"; };
+		2E9AAA1444DD1EEF90877910 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+		71372BB961D5BDA5ED208DA6 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		1543EC3F77B10C8A07951426 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		A172CEDCAE47474B615C54D5 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OneMessageSecret.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		16AAFC10B9A0D09AE9B5A5FA = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppTest.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		25A6634263C1B1F6FC4697A0 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (21CBCD0B9245C1700B5BB40D, B551F1697BDC7A60B89073FE, D0C9612121E2D376BA64FCDE, C938B6BEE43551AADE541417,); runOnlyForDeploymentPostprocessing = 0; };
+		6EEB55F76600D4AD08BE72AD = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A208FC0524BCC23C0F97F018, B486D937677A47E88A0B3DEC, 16B7AFBC84C3E07EB541EBCC, 13BD9BFA1AF7C614D076FF77, 624E2F743064B833967790F8,); runOnlyForDeploymentPostprocessing = 0; };
+		C9DF9C3ECBE6ADDC3C1EE7CB = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A3A2C0AB2E9AC45A100975FA = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B8E05E424986F33B08A58653,); runOnlyForDeploymentPostprocessing = 0; };
+		DD06D11C6718DCFF4A5A2D7A = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		3D5F1D095F03CBEAB065F280 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6754AF9632A2745E85C293E5 = {isa = PBXGroup; children = (A172CEDCAE47474B615C54D5, 16AAFC10B9A0D09AE9B5A5FA,); name = Products; sourceTree = "<group>"; };
+		0D6E4079E36703EBD37C0072 = {isa = PBXGroup; children = (01D85039748648D7E8EB15AE, DDE58E002F1B6FF090D8919C, 6861237F7B5035E367E5CA5A, 27108AD7F57805B23F8D2980, 827E3A6EDBAB35CFFB4D8C44, F00E72C80A8671BED5F22D54, AEC9AD9FD85262DA9D7E3C86, A3D75D7C0F058F0A2861C3D8, 2E9AAA1444DD1EEF90877910, 71372BB961D5BDA5ED208DA6, 1543EC3F77B10C8A07951426, 6754AF9632A2745E85C293E5,); sourceTree = "<group>"; };
+		D187C967DA6FB7B6DE31F172 = {isa = PBXContainerItemProxy; containerPortal = E73C023A2E8E90349BB4D853; proxyType = 1; remoteGlobalIDString = 76592B9DE6D38238A52A3651; remoteInfo = OneMessageSecret; };
+		8CE3E71EF8635D2BF27913BB = {isa = PBXTargetDependency; target = 76592B9DE6D38238A52A3651; targetProxy = D187C967DA6FB7B6DE31F172; };
+		76592B9DE6D38238A52A3651 = {isa = PBXNativeTarget; buildConfigurationList = 9DF92A09C9386E8748C964D0; buildPhases = (25A6634263C1B1F6FC4697A0, C9DF9C3ECBE6ADDC3C1EE7CB, 6EEB55F76600D4AD08BE72AD,); buildRules = (); dependencies = (); name = OneMessageSecret; productName = OneMessageSecret; productReference = A172CEDCAE47474B615C54D5; productType = "com.apple.product-type.application"; };
+		0E07CF830957701D43C183F1 = {isa = PBXNativeTarget; buildConfigurationList = 667AE99A22D281E83EFDE10B; buildPhases = (A3A2C0AB2E9AC45A100975FA, DD06D11C6718DCFF4A5A2D7A, 3D5F1D095F03CBEAB065F280,); buildRules = (); dependencies = (8CE3E71EF8635D2BF27913BB,); name = AppTest; productName = AppTest; productReference = 16AAFC10B9A0D09AE9B5A5FA; productType = "com.apple.product-type.bundle.unit-test"; };
+		E73C023A2E8E90349BB4D853 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; TargetAttributes = {0E07CF830957701D43C183F1 = {TestTargetID = 76592B9DE6D38238A52A3651; }; }; }; buildConfigurationList = 0CB6A51C7043809547A3B1BD; compatibilityVersion = "Xcode 14.0"; developmentRegion = de; hasScannedForEncodings = 0; knownRegions = (de, en, Base,); mainGroup = 0D6E4079E36703EBD37C0072; productRefGroup = 6754AF9632A2745E85C293E5; projectDirPath = ""; projectRoot = ""; targets = (76592B9DE6D38238A52A3651, 0E07CF830957701D43C183F1,); };
+		19904BF021FFDDA8E7A11AF0 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = "NO"; CLANG_ENABLE_MODULES = "YES"; CODE_SIGN_STYLE = "Automatic"; CURRENT_PROJECT_VERSION = "2"; DEBUG_INFORMATION_FORMAT = "dwarf"; ENABLE_TESTABILITY = "YES"; ENABLE_USER_SCRIPT_SANDBOXING = "YES"; GCC_OPTIMIZATION_LEVEL = "0"; IPHONEOS_DEPLOYMENT_TARGET = "17.0"; MARKETING_VERSION = "1.4"; ONLY_ACTIVE_ARCH = "YES"; SDKROOT = "iphoneos"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = "5.0"; TARGETED_DEVICE_FAMILY = "1";}; name = Debug; };
+		B7949046FE5EE2C7AA09A52D = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = "NO"; CLANG_ENABLE_MODULES = "YES"; CODE_SIGN_STYLE = "Automatic"; CURRENT_PROJECT_VERSION = "2"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_USER_SCRIPT_SANDBOXING = "YES"; IPHONEOS_DEPLOYMENT_TARGET = "17.0"; MARKETING_VERSION = "1.4"; SDKROOT = "iphoneos"; SWIFT_COMPILATION_MODE = "wholemodule"; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_VERSION = "5.0"; TARGETED_DEVICE_FAMILY = "1"; VALIDATE_PRODUCT = "YES";}; name = Release; };
+		0CB6A51C7043809547A3B1BD = {isa = XCConfigurationList; buildConfigurations = (19904BF021FFDDA8E7A11AF0, B7949046FE5EE2C7AA09A52D,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D0F7CCBE9E62A590C1B4154E = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon"; ENABLE_PREVIEWS = "NO"; GENERATE_INFOPLIST_FILE = "NO"; INFOPLIST_FILE = "Info.plist"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = "com.onemessagesecret.app"; PRODUCT_NAME = "$(TARGET_NAME)";}; name = Debug; };
+		3F30C55438B0D0F129D00AE5 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon"; ENABLE_PREVIEWS = "NO"; GENERATE_INFOPLIST_FILE = "NO"; INFOPLIST_FILE = "Info.plist"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = "com.onemessagesecret.app"; PRODUCT_NAME = "$(TARGET_NAME)";}; name = Release; };
+		9DF92A09C9386E8748C964D0 = {isa = XCConfigurationList; buildConfigurations = (D0F7CCBE9E62A590C1B4154E, 3F30C55438B0D0F129D00AE5,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		9A7A1BBA20144188A85F85D2 = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; GENERATE_INFOPLIST_FILE = "YES"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = "com.onemessagesecret.app.test"; PRODUCT_NAME = "$(TARGET_NAME)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OneMessageSecret.app/OneMessageSecret";}; name = Debug; };
+		AFD87DCAA8748FD2423F2AE5 = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; GENERATE_INFOPLIST_FILE = "YES"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = "com.onemessagesecret.app.test"; PRODUCT_NAME = "$(TARGET_NAME)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OneMessageSecret.app/OneMessageSecret";}; name = Release; };
+		667AE99A22D281E83EFDE10B = {isa = XCConfigurationList; buildConfigurations = (9A7A1BBA20144188A85F85D2, AFD87DCAA8748FD2423F2AE5,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = E73C023A2E8E90349BB4D853;
+}
