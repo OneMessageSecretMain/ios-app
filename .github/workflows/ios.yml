@@ -2,12 +2,20 @@ name: iPhone-App bauen
 # Baut die App und testet sie im simulierten iPhone. Braucht kein Apple-Konto und keine Geheimnisse.
 on:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: Welcher Mac? Findet GitHub keinen, nimm einen anderen.
+        type: choice
+        default: macos-26-intel
+        options:
+          - macos-26-intel
+          - macos-26
 permissions:
   contents: read
 jobs:
   bauen:
-    runs-on: macos-26
-    timeout-minutes: 30
+    runs-on: ${{ inputs.mac }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:
@@ -22,6 +30,8 @@ jobs:
           echo '{"info":{"author":"xcode","version":1}}' > Assets.xcassets/Contents.json
           echo '{"images":[{"filename":"symbol.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > Assets.xcassets/AppIcon.appiconset/Contents.json
           echo '{"colors":[{"idiom":"universal","color":{"color-space":"srgb","components":{"red":"0.000","green":"0.000","blue":"0.000","alpha":"1.000"}}}],"info":{"author":"xcode","version":1}}' > Assets.xcassets/Schwarz.colorset/Contents.json
+          # Auf einem Intel-Mac ist auch das simulierte iPhone Intel. Nur für diesen Test entfällt die Angabe "nur arm64".
+          if [ "$(uname -m)" = x86_64 ]; then plutil -remove UIRequiredDeviceCapabilities Info.plist; fi
           plutil -lint OneMessageSecret.xcodeproj/project.pbxproj Info.plist PrivacyInfo.xcprivacy
           shasum -a 256 index-ios.html
       - name: Simuliertes iPhone starten
@@ -49,7 +59,7 @@ jobs:
           {
             echo "### Ergebnis (diesen Text an Claude schicken)"
             echo '```'
-            xcodebuild -version | tr '\n' ' '; echo
+            uname -m; xcodebuild -version | tr '\n' ' '; echo
             shasum -a 256 index-ios.html
             grep -E "error:|Test Case .*(passed|failed)|TEST (SUCCEEDED|FAILED)|BUILD FAILED" bau.log | sed "s#$GITHUB_WORKSPACE/##g" | sort -u | head -60 || echo "Es gibt kein Bau-Protokoll."
             echo '```'
