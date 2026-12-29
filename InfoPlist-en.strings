@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "For photos, videos and scanning QR codes. Pictures are only sent encrypted.";
+"NSMicrophoneUsageDescription" = "For voice messages and videos with sound. Recordings are only sent encrypted.";
+"NSFaceIDUsageDescription" = "To let you unlock the app with Face ID. Your password still works.";
+"NSPhotoLibraryAddUsageDescription" = "To let you save a photo or video from a chat to your photo library.";
