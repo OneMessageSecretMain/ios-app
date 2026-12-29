@@ -23,16 +23,41 @@ jobs:
       - name: Dateien einsortieren
         run: |
           set -euo pipefail
+          # Version und Baunummer stehen hier, projekt.pbxproj muss dafür nicht geändert werden.
+          export V=1.9 B=8
+          perl -pi -e 's/MARKETING_VERSION = "[^"]*"/MARKETING_VERSION = "$ENV{V}"/g; s/CURRENT_PROJECT_VERSION = "[^"]*"/CURRENT_PROJECT_VERSION = "$ENV{B}"/g' projekt.pbxproj
+          grep -c "MARKETING_VERSION = \"$V\"" projekt.pbxproj
+          # Seit 1.9: trägt die englischen Texte selbst ins Projekt ein, falls sie dort noch fehlen.
+          python3 - <<'PY'
+          import re
+          s = open('projekt.pbxproj', encoding='utf-8').read()
+          F, V, B = 'A1C0DE000000000000000E01', 'A1C0DE000000000000000E02', 'A1C0DE000000000000000E03'
+          def once(a, b):
+              global s
+              assert s.count(a) == 1, a
+              s = s.replace(a, b)
+          if V not in s:
+              z = '01D85039748648D7E8EB15AE = {isa = PBXFileReference;'
+              once(z, B + ' = {isa = PBXBuildFile; fileRef = ' + V + '; };\n\t\t' + F + ' = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };\n\t\t' + V + ' = {isa = PBXVariantGroup; children = (' + F + ',); name = InfoPlist.strings; sourceTree = "<group>"; };\n\t\t' + z)
+              once(re.search(r'624E2F743064B833967790F8,?\s*\); runOnly', s).group(0), '624E2F743064B833967790F8, ' + B + ',); runOnly')
+              m = '0D6E4079E36703EBD37C0072 = {isa = PBXGroup; children = ('
+              once(m, m + V + ', ')
+              open('projekt.pbxproj', 'w', encoding='utf-8').write(s)
+          print('Projektdatei bereit')
+          PY
           mkdir -p OneMessageSecret.xcodeproj/xcshareddata/xcschemes Assets.xcassets/AppIcon.appiconset Assets.xcassets/Schwarz.colorset
           cp projekt.pbxproj OneMessageSecret.xcodeproj/project.pbxproj
           cp projekt.xcscheme OneMessageSecret.xcodeproj/xcshareddata/xcschemes/OneMessageSecret.xcscheme
           cp symbol.png Assets.xcassets/AppIcon.appiconset/symbol.png
+          # Englische Texte für die Fragen nach Kamera, Mikrofon, Face ID und Fotos
+          mkdir -p en.lproj
+          cp InfoPlist-en.strings en.lproj/InfoPlist.strings
           echo '{"info":{"author":"xcode","version":1}}' > Assets.xcassets/Contents.json
           echo '{"images":[{"filename":"symbol.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > Assets.xcassets/AppIcon.appiconset/Contents.json
           echo '{"colors":[{"idiom":"universal","color":{"color-space":"srgb","components":{"red":"0.000","green":"0.000","blue":"0.000","alpha":"1.000"}}}],"info":{"author":"xcode","version":1}}' > Assets.xcassets/Schwarz.colorset/Contents.json
           # Auf einem Intel-Mac ist auch das simulierte iPhone Intel. Nur für diesen Test entfällt die Angabe "nur arm64".
           if [ "$(uname -m)" = x86_64 ]; then plutil -remove UIRequiredDeviceCapabilities Info.plist; fi
-          plutil -lint OneMessageSecret.xcodeproj/project.pbxproj Info.plist PrivacyInfo.xcprivacy
+          plutil -lint OneMessageSecret.xcodeproj/project.pbxproj Info.plist PrivacyInfo.xcprivacy en.lproj/InfoPlist.strings
           shasum -a 256 index-ios.html
       - name: Simuliertes iPhone starten
         run: |
@@ -47,6 +72,9 @@ jobs:
           set -o pipefail
           xcodebuild test -project OneMessageSecret.xcodeproj -scheme OneMessageSecret -destination "id=$SIM" -derivedDataPath bau -parallel-testing-enabled NO 2>&1 | tee bau.log | grep -E "error:|warning: |Test Case|TEST |BUILD " || true
           grep -q "TEST SUCCEEDED" bau.log
+          A=bau/Build/Products/Debug-iphonesimulator/OneMessageSecret.app
+          plutil -p "$A/en.lproj/InfoPlist.strings" | grep -c UsageDescription
+          plutil -p "$A/PrivacyInfo.xcprivacy" | grep NSPrivacyCollectedDataTypeUserID
       - name: Bildschirmfoto
         if: always()
         run: |
